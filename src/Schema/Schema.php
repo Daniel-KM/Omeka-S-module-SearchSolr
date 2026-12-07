@@ -140,10 +140,16 @@ class Schema
                 $parsed = parse_url($this->schemaUrl);
                 $credentials = isset($parsed['username']) ? substr($parsed['username'], 0, 1) . '***:***@' : '';
                 $url = $parsed['scheme'] . '://' . $credentials . $parsed['host'] . ':' . $parsed['port'] . $parsed['path'];
-                $message = new PsrMessage(
-                    'Response is not valid. Check output of {url}, that should be a json with a key "schema".', // @translate
-                    ['url' => $url]
-                );
+                $error = $response['error']['msg'] ?? null;
+                $message = is_string($error) && $error !== ''
+                    ? new PsrMessage(
+                        'Solr returned an error for {url}: {error}', // @translate
+                        ['url' => $url, 'error' => $error]
+                    )
+                    : new PsrMessage(
+                        'Response is not valid. Check output of {url}, that should be a json with a key "schema".', // @translate
+                        ['url' => $url]
+                    );
                 throw new SolariumException((string) $message);
             }
 
