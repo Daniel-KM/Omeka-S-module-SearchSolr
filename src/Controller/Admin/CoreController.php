@@ -1286,8 +1286,9 @@ class CoreController extends AbstractActionController
         }
 
         $result = $this->checkParity($id, $isFull);
-        // The lists of ids are not cached, only the totals they come with.
-        if (!$isFull) {
+        // The lists of ids are not cached, only the totals they come with. An
+        // error is not cached, so a restarted Solr is displayed as available.
+        if (!$isFull && $result['status'] !== 'error') {
             $settings->set($cacheKey, $result);
         }
         $result['cached'] = false;
