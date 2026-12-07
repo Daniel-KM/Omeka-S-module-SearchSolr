@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-09 00:00+0000\n"
+"POT-Creation-Date: 2026-12-07 00:00+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1439,7 +1439,17 @@ msgid ""
 "suggesters\"). The option can be checked in each suggester."
 msgstr ""
 
-#: Module.php:157 src/Stdlib/SolrCore.php:390
+#: data/scripts/upgrade.php:2189 src/Job/CreateSolrSuggesters.php:204
+msgid "{count} dictionaries of previous suggesters were removed."
+msgstr ""
+
+#: data/scripts/upgrade.php:2195
+msgid ""
+"The dictionaries of the previous suggesters may remain on the Solr server. "
+"To remove them, run these commands on it: {commands}"
+msgstr ""
+
+#: Module.php:157 src/Stdlib/SolrCore.php:403
 msgid "The composer library \"{library}\" is not installed. See readme."
 msgstr ""
 
@@ -1692,14 +1702,18 @@ msgid ""
 "Response is not valid. Check output of {url}, that should be valid json data."
 msgstr ""
 
-#: src/Schema/Schema.php:144
+#: src/Schema/Schema.php:146
+msgid "Solr returned an error for {url}: {error}"
+msgstr ""
+
+#: src/Schema/Schema.php:150
 msgid ""
 "Response is not valid. Check output of {url}, that should be a json with a "
 "key \"schema\"."
 msgstr ""
 
-#: src/Job/ReduceSolrFields.php:50 src/Job/OptimizeSolrIndex.php:34
-#: src/Job/CompleteSolrMaps.php:57
+#: src/Job/ReduceSolrFields.php:51 src/Job/SyncSolrMaps.php:37
+#: src/Job/OptimizeSolrIndex.php:35 src/Job/CompleteSolrMaps.php:58
 msgid "Missing solr_core_id argument."
 msgstr ""
 
@@ -1708,72 +1722,72 @@ msgstr ""
 msgid "Solr core #{id} not found."
 msgstr ""
 
-#: src/Job/ReduceSolrFields.php:69 src/Controller/Admin/CoreController.php:1766
+#: src/Job/ReduceSolrFields.php:68 src/Controller/Admin/CoreController.php:1767
 msgid "Unable to determine the Solr maxFields limit."
 msgstr ""
 
-#: src/Job/ReduceSolrFields.php:75 src/Job/CompleteSolrMaps.php:76
+#: src/Job/ReduceSolrFields.php:73 src/Job/CompleteSolrMaps.php:75
 msgid ""
 "This job should only be run when the database contains a representative set "
 "of items. Results may be inaccurate on an incomplete database."
 msgstr ""
 
-#: src/Job/ReduceSolrFields.php:84
+#: src/Job/ReduceSolrFields.php:82
 msgid ""
 "Solr core has {numFields} fields (limit: {maxFields}), {toRemove} maps to "
 "remove."
 msgstr ""
 
-#: src/Job/ReduceSolrFields.php:94
+#: src/Job/ReduceSolrFields.php:92
 msgid "Step 1: Removing maps for unused properties."
 msgstr ""
 
-#: src/Job/ReduceSolrFields.php:122
+#: src/Job/ReduceSolrFields.php:120
 msgid "Step 1 done: {count} maps removed."
 msgstr ""
 
-#: src/Job/ReduceSolrFields.php:128
+#: src/Job/ReduceSolrFields.php:126
 msgid "Step 2: Identifying properties with long values."
 msgstr ""
 
-#: src/Job/ReduceSolrFields.php:145
+#: src/Job/ReduceSolrFields.php:143
 msgid "{count} properties with long values: {list}."
 msgstr ""
 
-#: src/Job/ReduceSolrFields.php:181
+#: src/Job/ReduceSolrFields.php:179
 msgid "Step 2 done: {count} long-value maps removed: {list}."
 msgstr ""
 
-#: src/Job/ReduceSolrFields.php:189
+#: src/Job/ReduceSolrFields.php:187
 msgid ""
 "Step 2: {count} long-value maps skipped (used in search configs): {list}."
 msgstr ""
 
-#: src/Job/ReduceSolrFields.php:212
+#: src/Job/ReduceSolrFields.php:210
 msgid ""
 "Step 3: Need to remove {count} more maps (estimated {estimated} fields, "
 "limit {maxFields})."
 msgstr ""
 
-#: src/Job/ReduceSolrFields.php:303
+#: src/Job/ReduceSolrFields.php:301
 msgid "Step 3 done: {count} maps removed: {list}."
 msgstr ""
 
-#: src/Job/ReduceSolrFields.php:462
+#: src/Job/ReduceSolrFields.php:460
 msgid ""
 "Reduction complete: {count} maps removed. Estimated fields after reindex: "
 "{estimated} (was {original}, limit: {maxFields})."
 msgstr ""
 
-#: src/Job/ReduceSolrFields.php:473
+#: src/Job/ReduceSolrFields.php:471
 msgid "Removed maps: {list}."
 msgstr ""
 
-#: src/Job/ReduceSolrFields.php:477
+#: src/Job/ReduceSolrFields.php:475
 msgid "A reindex is required for the Solr field count to actually decrease."
 msgstr ""
 
-#: src/Job/ReduceSolrFields.php:483
+#: src/Job/ReduceSolrFields.php:481
 msgid ""
 "Estimated {estimated} fields still exceeds the limit of {maxFields}. All "
 "remaining maps are used in search configs or suggesters. Reduce the number "
@@ -1781,106 +1795,132 @@ msgid ""
 "solrconfig.xml."
 msgstr ""
 
-#: src/Job/CreateSolrSuggesters.php:35
+#: src/Job/SyncSolrMaps.php:77
+msgid "Start of the alignment of the maps of the solr core #{solr_core_id}."
+msgstr ""
+
+#: src/Job/SyncSolrMaps.php:110
+msgid "The alignment of the maps failed: {message}"
+msgstr ""
+
+#: src/Job/SyncSolrMaps.php:117
+msgid "End of the alignment of the maps."
+msgstr ""
+
+#: src/Job/CreateSolrSuggesters.php:38
 msgid "Missing search_suggester_id argument."
 msgstr ""
 
-#: src/Job/CreateSolrSuggesters.php:43
+#: src/Job/CreateSolrSuggesters.php:46
 msgid "Job stopped."
 msgstr ""
 
-#: src/Job/CreateSolrSuggesters.php:62
+#: src/Job/CreateSolrSuggesters.php:56
+msgid "Failed to create or build the suggesters #{ids}."
+msgstr ""
+
+#: src/Job/CreateSolrSuggesters.php:74
 msgid "Suggester #{id} not found."
 msgstr ""
 
-#: src/Job/CreateSolrSuggesters.php:72
+#: src/Job/CreateSolrSuggesters.php:84
 msgid "Suggester #{id} is not a Solr engine."
 msgstr ""
 
-#: src/Job/CreateSolrSuggesters.php:81
+#: src/Job/CreateSolrSuggesters.php:93
 msgid "Solr core not found."
 msgstr ""
 
-#: src/Job/CreateSolrSuggesters.php:102
+#: src/Job/CreateSolrSuggesters.php:114
 msgid "Cannot create suggest_txt: {error}"
 msgstr ""
 
-#: src/Job/CreateSolrSuggesters.php:115
+#: src/Job/CreateSolrSuggesters.php:127
 msgid "No solr fields provided."
 msgstr ""
 
-#: src/Job/CreateSolrSuggesters.php:130
+#: src/Job/CreateSolrSuggesters.php:142
 msgid "Starting creating {total} suggesters for \"{name}\"."
 msgstr ""
 
-#: src/Job/CreateSolrSuggesters.php:153
+#: src/Job/CreateSolrSuggesters.php:168
+msgid "Solr component \"{component}\" is up to date."
+msgstr ""
+
+#: src/Job/CreateSolrSuggesters.php:173
 msgid "Sending {count} suggesters to Solr component \"{component}\"."
 msgstr ""
 
-#: src/Job/CreateSolrSuggesters.php:162
+#: src/Job/CreateSolrSuggesters.php:182
 msgid "Failed to create suggest component: {error}"
 msgstr ""
 
-#: src/Job/CreateSolrSuggesters.php:172
+#: src/Job/CreateSolrSuggesters.php:192
 msgid "Failed to update suggest handler: {error}"
 msgstr ""
 
-#: src/Job/CreateSolrSuggesters.php:182
+#: src/Job/CreateSolrSuggesters.php:209
+msgid ""
+"The dictionaries of the previous suggesters remain on the Solr server. To "
+"remove them, run this command on it: {command}"
+msgstr ""
+
+#: src/Job/CreateSolrSuggesters.php:218
 msgid "Stopped before build phase."
 msgstr ""
 
-#: src/Job/CreateSolrSuggesters.php:187
+#: src/Job/CreateSolrSuggesters.php:223
 msgid "Building all {total} dictionaries."
 msgstr ""
 
-#: src/Job/CreateSolrSuggesters.php:207
+#: src/Job/CreateSolrSuggesters.php:243
 msgid "All {total} dictionaries built. Duration: {duration} seconds."
 msgstr ""
 
-#: src/Job/CreateSolrSuggesters.php:215
+#: src/Job/CreateSolrSuggesters.php:251
 msgid "Failed to build dictionaries. Duration: {duration} seconds."
 msgstr ""
 
-#: src/Job/OptimizeSolrIndex.php:53
+#: src/Job/OptimizeSolrIndex.php:52
 msgid "Unable to connect to the Solr core \"{name}\"."
 msgstr ""
 
-#: src/Job/OptimizeSolrIndex.php:62
+#: src/Job/OptimizeSolrIndex.php:60
 msgid ""
 "Optimizing Solr core \"{name}\" (maxSegments={max}). This rewrites all "
 "segments and may take a while."
 msgstr ""
 
-#: src/Job/OptimizeSolrIndex.php:80
+#: src/Job/OptimizeSolrIndex.php:78
 msgid "Solr core \"{name}\" optimized."
 msgstr ""
 
-#: src/Job/OptimizeSolrIndex.php:85
+#: src/Job/OptimizeSolrIndex.php:83
 msgid "Solr optimization failed: {error}"
 msgstr ""
 
-#: src/Job/CompleteSolrMaps.php:80
+#: src/Job/CompleteSolrMaps.php:79
 msgid "Starting map completion in \"{mode}\" mode."
 msgstr ""
 
-#: src/Job/CompleteSolrMaps.php:98
+#: src/Job/CompleteSolrMaps.php:97
 msgid "Identifying properties with long values (> 200 chars)."
 msgstr ""
 
-#: src/Job/CompleteSolrMaps.php:114
+#: src/Job/CompleteSolrMaps.php:113
 msgid ""
 "{count} properties have long values and will be skipped for _s/_ss maps."
 msgstr ""
 
-#: src/Job/CompleteSolrMaps.php:126
+#: src/Job/CompleteSolrMaps.php:125
 msgid "No values have a language. Using generic _txt."
 msgstr ""
 
-#: src/Job/CompleteSolrMaps.php:265
+#: src/Job/CompleteSolrMaps.php:264
 msgid "{count} new maps created: {list}."
 msgstr ""
 
-#: src/Job/CompleteSolrMaps.php:273
+#: src/Job/CompleteSolrMaps.php:272
 msgid "No new maps added."
 msgstr ""
 
@@ -3119,188 +3159,194 @@ msgid ""
 "logs{link_end})."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:1322
+#: src/Controller/Admin/CoreController.php:1323
 msgid ""
 "The core filters the resources to index (\"filter_resources\"), so the index "
 "is a subset by design."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:1326
+#: src/Controller/Admin/CoreController.php:1327
 msgid "The engine indexes the private resources only."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:1329
+#: src/Controller/Admin/CoreController.php:1330
 msgid ""
 "The indexing is disabled for this engine, so the index no longer follows the "
 "resources."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:1354
+#: src/Controller/Admin/CoreController.php:1355
 msgid "The index cannot be queried."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:1391
+#: src/Controller/Admin/CoreController.php:1392
 msgid ""
 "The date of indexation is not indexed, so the outdated documents cannot be "
 "found: add the map \"indexed_at\" and reindex."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:1541
+#: src/Controller/Admin/CoreController.php:1542
 msgid ""
 "Solr core #{solr_core_id} (\"{solr_core_name}\"): {count} maps are managed "
 "automatically again: {maps}."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:1550
+#: src/Controller/Admin/CoreController.php:1551
 msgid ""
 "{count} maps are managed automatically again: {maps}. They now follow the "
 "sources of the alignment, and the unused ones can be removed."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:1555
+#: src/Controller/Admin/CoreController.php:1556
 msgid "No map was set as manual."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:1577
+#: src/Controller/Admin/CoreController.php:1578
 msgid ""
 "The core \"{core}\" already exists on the server; it is used as is, nothing "
 "was created."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:1585
+#: src/Controller/Admin/CoreController.php:1586
 msgid ""
 "Failed to create the core \"{core}\" on the Solr server. Check the logs: the "
 "config set \"{config_set}\" must exist in SOLR_HOME/configsets on the server."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:1597
+#: src/Controller/Admin/CoreController.php:1598
 msgid ""
 "The core \"{core}\" was created on the Solr server and its schema "
 "initialized. Default maps are being created; reindex afterwards."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:1621
+#: src/Controller/Admin/CoreController.php:1622
 msgid ""
 "The core \"{core}\" is shared (the engine sets index_name); deletion on the "
 "server is refused."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:1631
+#: src/Controller/Admin/CoreController.php:1632
 msgid ""
 "The core \"{core}\" was deleted on the Solr server. The connection is still "
 "registered in Omeka."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:1636
+#: src/Controller/Admin/CoreController.php:1637
 msgid ""
 "Failed to delete the core \"{core}\" on the Solr server. Check the logs."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:1673
+#: src/Controller/Admin/CoreController.php:1674
 msgid ""
 "Map creation in background (job {link_job}#{job_id}{link_end}, {link_log}"
 "logs{link_end})."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:1736
+#: src/Controller/Admin/CoreController.php:1737
 msgid "No unused map."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:1748
+#: src/Controller/Admin/CoreController.php:1749
 msgid "{count} unused maps deleted: {list}."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:1779
+#: src/Controller/Admin/CoreController.php:1780
 msgid "Reduction job started. Check the logs."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:1866
+#: src/Controller/Admin/CoreController.php:1867
 msgid "{count} annotation maps created: {list}."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:1874
+#: src/Controller/Admin/CoreController.php:1875
 msgid "All annotation maps already exist."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:2052
+#: src/Controller/Admin/CoreController.php:2068
+msgid ""
+"The database is big, so the alignment of the maps runs in background (job "
+"{link_job}#{job_id}{link_end}, {link_log}logs{link_end})."
+msgstr ""
+
+#: src/Controller/Admin/CoreController.php:2105
 msgid ""
 "This core is used by a shared engine (index_name is set). Sync is not "
 "supported for shared engines."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:2860
+#: src/Controller/Admin/CoreController.php:2920
 msgid ""
 "Audit (sources: {sources}, cleaning: {cleaning}), nothing was changed. "
 "Properties collected: {props}. Maps: {before}, that would be removed: "
 "{deleted}, kept as customized: {kept}, created: {created}."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:2873
+#: src/Controller/Admin/CoreController.php:2933
 msgid "Maps that would be created: {list}."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:2879
+#: src/Controller/Admin/CoreController.php:2939
 msgid "Maps that would be removed: {list}."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:2885
+#: src/Controller/Admin/CoreController.php:2945
 msgid ""
 "Search pages whose facets or filters would use the aligned index: {list}."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:2891
-#: src/Controller/Admin/CoreController.php:2947
+#: src/Controller/Admin/CoreController.php:2951
+#: src/Controller/Admin/CoreController.php:3007
 msgid ""
 "Search pages whose facets or filters will use the aligned index once it is "
 "indexed (reindex, then align again): {list}."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:2909
+#: src/Controller/Admin/CoreController.php:2969
 msgid ""
 "Sync complete (sources: {sources}, cleaning: {cleaning}). Properties "
 "collected: {props}. Maps before: {before}, deleted: {deleted}, kept "
 "(customized): {kept}, created: {created}."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:2923
+#: src/Controller/Admin/CoreController.php:2983
 msgid "Deleted: {list}."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:2929
+#: src/Controller/Admin/CoreController.php:2989
 msgid "Kept (customized, not in config): {list}."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:2935
+#: src/Controller/Admin/CoreController.php:2995
 msgid "Created: {list}."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:2941
+#: src/Controller/Admin/CoreController.php:3001
 msgid "Search pages whose facets or filters use now the aligned index: {list}."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:2953
+#: src/Controller/Admin/CoreController.php:3013
 msgid "All maps are in sync with search configs."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:2970
+#: src/Controller/Admin/CoreController.php:3030
 msgid ""
 "Reindex required: the changed maps stay empty until then. Reindex: {links}."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:3005
+#: src/Controller/Admin/CoreController.php:3065
 msgid ""
 "Fields used by a config but provided by no map: {list}. They cannot be "
 "created by the alignment, since they are neither a property nor an index "
 "built on one, and a query on them fails on an undefined field."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:3028
+#: src/Controller/Admin/CoreController.php:3088
 msgid ""
 "The private values are set to be separated, but the schema of the core is "
 "not ready, so they are not indexed. Save the core to prepare the schema."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:3069
+#: src/Controller/Admin/CoreController.php:3129
 msgid ""
 "The engine indexes the private values (visibility \"{visibility}\"), but it "
 "is used by the search pages of a site: {names}. A private value can be found "
@@ -3310,87 +3356,87 @@ msgid ""
 "reindex, or use another engine for the admin."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:3433
+#: src/Controller/Admin/CoreController.php:3495
 msgid "{count} maps reset to \"follow engine\" visibility. Reindex required."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:3438
+#: src/Controller/Admin/CoreController.php:3500
 msgid "All maps already follow the engine visibility."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:3460
-#: src/Controller/Admin/CoreController.php:3531
+#: src/Controller/Admin/CoreController.php:3522
+#: src/Controller/Admin/CoreController.php:3593
 msgid "Solr is unreachable: {status}"
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:3497
+#: src/Controller/Admin/CoreController.php:3559
 msgid "Field \"suggest_txt\" recreated. Reindex required."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:3498
+#: src/Controller/Admin/CoreController.php:3560
 msgid "Field \"suggest_txt\" created. Reindex required."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:3502
+#: src/Controller/Admin/CoreController.php:3564
 msgid "Error creating suggest field: {error}"
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:3553
+#: src/Controller/Admin/CoreController.php:3615
 msgid "Catchall analyzer unchanged."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:3597
+#: src/Controller/Admin/CoreController.php:3659
 msgid "Unsupported language: {lang}"
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:3653
+#: src/Controller/Admin/CoreController.php:3715
 msgid "Failed to create field type: {error}"
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:3680
+#: src/Controller/Admin/CoreController.php:3742
 msgid ""
 "Field \"_text_\" configured for Google-like search in core \"{solr_core_name}"
 "\". Reindex required."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:3682
+#: src/Controller/Admin/CoreController.php:3744
 msgid ""
 "Field \"_text_\" configured for linguistic search ({type}) in core "
 "\"{solr_core_name}\". Reindex required."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:3684
+#: src/Controller/Admin/CoreController.php:3746
 msgid ""
 "Field \"_text_\" configured for strict matching in core \"{solr_core_name}"
 "\". Reindex required."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:3694
+#: src/Controller/Admin/CoreController.php:3756
 msgid "Failed to configure _text_ field: {error}"
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:3700
+#: src/Controller/Admin/CoreController.php:3762
 msgid "Error configuring search: {error}"
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:3731
+#: src/Controller/Admin/CoreController.php:3793
 msgid "Solr issue: {msg}"
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:3808
-#: src/Controller/Admin/CoreController.php:3881
+#: src/Controller/Admin/CoreController.php:3870
+#: src/Controller/Admin/CoreController.php:3943
 msgid "Snapshot not found."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:3852
+#: src/Controller/Admin/CoreController.php:3914
 msgid "Restored {count} maps from snapshot of {datetime}."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:3859
+#: src/Controller/Admin/CoreController.php:3921
 msgid "Reindex required."
 msgstr ""
 
-#: src/Controller/Admin/CoreController.php:3893
+#: src/Controller/Admin/CoreController.php:3955
 msgid "Snapshot deleted."
 msgstr ""
 
@@ -3570,134 +3616,144 @@ msgstr ""
 msgid "Item: Has digital object"
 msgstr ""
 
-#: src/Stdlib/SolrCore.php:402
+#: src/Stdlib/SolrCore.php:415
 msgid "Solr core #{solr_core_id}: incorrect or incomplete configuration."
 msgstr ""
 
-#: src/Stdlib/SolrCore.php:416
+#: src/Stdlib/SolrCore.php:429
 msgid "Solr core not found. Check your url."
 msgstr ""
 
-#: src/Stdlib/SolrCore.php:421
+#: src/Stdlib/SolrCore.php:434
 msgid ""
 "Solr core not found or unauthorized. Check your url and your credentials."
 msgstr ""
 
-#: src/Stdlib/SolrCore.php:426 src/Stdlib/SolrCore.php:433
-#: src/Stdlib/SolrCore.php:453
+#: src/Stdlib/SolrCore.php:439 src/Stdlib/SolrCore.php:446
+#: src/Stdlib/SolrCore.php:466
 msgid "Solr core #{solr_core_id}: {message}"
 msgstr ""
 
-#: src/Stdlib/SolrCore.php:446
+#: src/Stdlib/SolrCore.php:459
 msgid "Solr core #{solr_core_id} enpoint: {message}"
 msgstr ""
 
-#: src/Stdlib/SolrCore.php:462
+#: src/Stdlib/SolrCore.php:475
 msgid "Solr: the config bypasses the check of the certificate."
 msgstr ""
 
-#: src/Stdlib/SolrCore.php:464
+#: src/Stdlib/SolrCore.php:477
 msgid "OK (warning: check of certificate disabled)"
 msgstr ""
 
-#: src/Stdlib/SolrCore.php:470
+#: src/Stdlib/SolrCore.php:483
 msgid "OK"
 msgstr ""
 
-#: src/Stdlib/SolrCore.php:1390
+#: src/Stdlib/SolrCore.php:779
+msgid ""
+"Solr core #{solr_core_id}: the indexed {resource_name} cannot be listed: "
+"{message}"
+msgstr ""
+
+#: src/Stdlib/SolrCore.php:1446
 msgid "SearchSolr: Failed to create text_suggest field type."
 msgstr ""
 
-#: src/Stdlib/SolrCore.php:1403
+#: src/Stdlib/SolrCore.php:1459
 msgid "SearchSolr: Core not ready after reload, continuing anyway."
 msgstr ""
 
-#: src/Stdlib/SolrCore.php:1414
+#: src/Stdlib/SolrCore.php:1470
 msgid "SearchSolr: Failed to create suggest component: {error}"
 msgstr ""
 
-#: src/Stdlib/SolrCore.php:1422
+#: src/Stdlib/SolrCore.php:1478
 msgid "SearchSolr: Core not ready after creating component."
 msgstr ""
 
-#: src/Stdlib/SolrCore.php:1459
+#: src/Stdlib/SolrCore.php:1515
 msgid "SearchSolr: Deleting {count} old suggest components."
 msgstr ""
 
-#: src/Stdlib/SolrCore.php:1502
+#: src/Stdlib/SolrCore.php:1558
 msgid "SearchSolr: Failed to create/update suggest handler: {error}"
 msgstr ""
 
-#: src/Stdlib/SolrCore.php:1549
+#: src/Stdlib/SolrCore.php:1609
 msgid "SearchSolr: No response from suggest handler."
 msgstr ""
 
-#: src/Stdlib/SolrCore.php:1556
+#: src/Stdlib/SolrCore.php:1620
+msgid "SearchSolr: Dictionary locked, new attempt in {delay} seconds."
+msgstr ""
+
+#: src/Stdlib/SolrCore.php:1627
 msgid "SearchSolr: Failed to build suggester: {error}"
 msgstr ""
 
-#: src/Stdlib/SolrCore.php:1578
+#: src/Stdlib/SolrCore.php:1649
 msgid "SearchSolr: Cannot reload: no core name."
 msgstr ""
 
-#: src/Stdlib/SolrCore.php:1597
+#: src/Stdlib/SolrCore.php:1668
 msgid "SearchSolr: Core reload failed: no response from {url}."
 msgstr ""
 
-#: src/Stdlib/SolrCore.php:1605
+#: src/Stdlib/SolrCore.php:1676
 msgid "SearchSolr: Core reload error: {error}"
 msgstr ""
 
-#: src/Stdlib/SolrCore.php:1611
+#: src/Stdlib/SolrCore.php:1682
 msgid "SearchSolr: Core \"{core}\" reloaded successfully."
 msgstr ""
 
-#: src/Stdlib/SolrCore.php:1632
+#: src/Stdlib/SolrCore.php:1797
 msgid "SearchSolr: Cannot restart: no core name."
 msgstr ""
 
-#: src/Stdlib/SolrCore.php:1657
+#: src/Stdlib/SolrCore.php:1822
 msgid "SearchSolr: Cannot get core status, falling back to reload."
 msgstr ""
 
-#: src/Stdlib/SolrCore.php:1664
+#: src/Stdlib/SolrCore.php:1829
 msgid "SearchSolr: Cannot find instanceDir, falling back to reload."
 msgstr ""
 
-#: src/Stdlib/SolrCore.php:1677
+#: src/Stdlib/SolrCore.php:1842
 msgid "SearchSolr: Core unload failed, falling back to reload."
 msgstr ""
 
-#: src/Stdlib/SolrCore.php:1681
+#: src/Stdlib/SolrCore.php:1846
 msgid "SearchSolr: Core \"{core}\" unloaded."
 msgstr ""
 
-#: src/Stdlib/SolrCore.php:1703
+#: src/Stdlib/SolrCore.php:1868
 msgid ""
 "SearchSolr: Core recreate failed after unload. Manual recovery may be needed."
 msgstr ""
 
-#: src/Stdlib/SolrCore.php:1709
+#: src/Stdlib/SolrCore.php:1874
 msgid "SearchSolr: Core \"{core}\" restarted successfully."
 msgstr ""
 
-#: src/Stdlib/SolrCore.php:1997
+#: src/Stdlib/SolrCore.php:2162
 msgid "SearchSolr: Cannot create text_suggest: {error}"
 msgstr ""
 
-#: src/Stdlib/SolrCore.php:2045
+#: src/Stdlib/SolrCore.php:2210
 msgid "SearchSolr: Cannot create string_folded: {error}"
 msgstr ""
 
-#: src/Stdlib/SolrCore.php:2093
+#: src/Stdlib/SolrCore.php:2258
 msgid "SearchSolr: Cannot create the dynamic field *_ps: {error}"
 msgstr ""
 
-#: src/Stdlib/SolrCore.php:2129
+#: src/Stdlib/SolrCore.php:2294
 msgid "SearchSolr: Cannot create the dynamic field *_fold_s: {error}"
 msgstr ""
 
-#: src/Stdlib/SolrCore.php:2367
+#: src/Stdlib/SolrCore.php:2532
 msgid "SearchSolr: Cannot create text_suggest_folded: {error}"
 msgstr ""
 
@@ -3717,71 +3773,71 @@ msgstr ""
 msgid "Solr query failed to get the bounds of the fields {fields}: {message}"
 msgstr ""
 
-#: src/Querier/SolariumQuerier.php:861 src/Querier/SolariumQuerier.php:1813
+#: src/Querier/SolariumQuerier.php:861 src/Querier/SolariumQuerier.php:1832
 msgid "Could not fetch all resource ids: {message}"
 msgstr ""
 
-#: src/Querier/SolariumQuerier.php:1258
+#: src/Querier/SolariumQuerier.php:1269
 msgid "Solr: skipped facet on unmapped field \"{field}\"."
 msgstr ""
 
-#: src/Querier/SolariumQuerier.php:1287
+#: src/Querier/SolariumQuerier.php:1300
 msgid ""
 "Facet \"{facet_name}\": the range from {min} to {max} has no step, so the "
 "step is set to {step} to limit the number of buckets. Set it in the search "
 "page."
 msgstr ""
 
-#: src/Querier/SolariumQuerier.php:1514
+#: src/Querier/SolariumQuerier.php:1527
 msgid "Solr: skipped sort on unmapped field \"{field}\"."
 msgstr ""
 
-#: src/Querier/SolariumQuerier.php:1959
+#: src/Querier/SolariumQuerier.php:1978
 msgid ""
 "Solr: the arg \"{arg}\" needs a map of the source \"{source}\"; the filter "
 "is ignored."
 msgstr ""
 
-#: src/Querier/SolariumQuerier.php:1969
+#: src/Querier/SolariumQuerier.php:1988
 msgid ""
 "Solr: the arg \"{arg}\" is not supported by the solr querier and is ignored."
 msgstr ""
 
-#: src/Querier/SolariumQuerier.php:2004
+#: src/Querier/SolariumQuerier.php:2023
 msgid "Solr: unknown arg \"{arg}\" ignored."
 msgstr ""
 
-#: src/Querier/SolariumQuerier.php:2015
+#: src/Querier/SolariumQuerier.php:2034
 msgid "Solr: skipped filter on unmapped field \"{field}\"."
 msgstr ""
 
-#: src/Querier/SolariumQuerier.php:2165
+#: src/Querier/SolariumQuerier.php:2184
 msgid ""
 "Solr: the numeric timestamp filter needs a date map (suffix _dt) or a year "
 "map (suffix _year_is) of the property #{property}; the filter is ignored."
 msgstr ""
 
-#: src/Querier/SolariumQuerier.php:2179
+#: src/Querier/SolariumQuerier.php:2198
 msgid ""
 "Solr: the numeric integer filter needs an integer map (suffix _i) of the "
 "property #{property}; the filter is ignored."
 msgstr ""
 
-#: src/Querier/SolariumQuerier.php:2193
+#: src/Querier/SolariumQuerier.php:2212
 msgid ""
 "Solr: the numeric arg \"{arg}\" is not supported by the solr querier and is "
 "ignored."
 msgstr ""
 
-#: src/Querier/SolariumQuerier.php:2458
+#: src/Querier/SolariumQuerier.php:2489
 msgid "Solr: unknown arg \"{arg}\" ignored in the advanced filters."
 msgstr ""
 
-#: src/Querier/SolariumQuerier.php:2483
+#: src/Querier/SolariumQuerier.php:2514
 msgid "Solr: no index for the field \"{field}\", filter adapted."
 msgstr ""
 
-#: src/Querier/SolariumQuerier.php:2767
+#: src/Querier/SolariumQuerier.php:2803
 msgid ""
 "Solr: the type res/nres on \"{field}\" compares ids as strings; run the maps "
 "sync to create the integer index of the linked resource ids (_link_is)."
@@ -3929,6 +3985,6 @@ msgstr ""
 msgid "Dynamic field"
 msgstr ""
 
-#: config/module.config.php:270
+#: config/module.config.php:273
 msgid "Rebuild Solr suggesters"
 msgstr ""
