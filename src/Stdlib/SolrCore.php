@@ -775,6 +775,10 @@ class SolrCore
         try {
             $resultSet = $client->select($query);
         } catch (\Exception $e) {
+            $this->getServiceLocator()->get('Omeka\Logger')->warn(
+                'Solr core #{solr_core_id}: the indexed {resource_name} cannot be listed: {message}', // @translate
+                ['solr_core_id' => $this->id(), 'resource_name' => $resourceName, 'message' => $e->getMessage()]
+            );
             return null;
         }
 
