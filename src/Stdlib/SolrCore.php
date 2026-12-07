@@ -351,7 +351,7 @@ class SolrCore
         $user = empty($settings['username']) ? '' : $settings['username'];
         $pass = empty($settings['password']) ? '' : ':' . $settings['password'];
         $credentials = ($user || $pass) ? $user . $pass . '@' : '';
-        return $settings['scheme'] . '://' . $credentials . $settings['host'] . ':' . $settings['port'] . '/solr/' . $settings['core'];
+        return $settings['scheme'] . '://' . $credentials . $settings['host'] . ':' . $settings['port'] . $this->clientUrlPath() . $settings['core'];
     }
 
     /**
@@ -360,7 +360,7 @@ class SolrCore
     public function clientUrlAdmin(): string
     {
         $settings = $this->clientSettings();
-        return $settings['scheme'] . '://' . $settings['host'] . ':' . $settings['port'] . '/solr/' . $settings['core'];
+        return $settings['scheme'] . '://' . $settings['host'] . ':' . $settings['port'] . $this->clientUrlPath() . $settings['core'];
     }
 
     public function clientUrlAdminBoard(): string
@@ -371,7 +371,20 @@ class SolrCore
             $serverUrl = $this->getViewHelper('ServerUrl');
             $settings['host'] = $serverUrl->getHost();
         }
-        return $settings['scheme'] . '://' . $settings['host'] . ':' . $settings['port'] . '/solr/#/' . $settings['core'];
+        return $settings['scheme'] . '://' . $settings['host'] . ':' . $settings['port'] . $this->clientUrlPath() . '#/' . $settings['core'];
+    }
+
+    /**
+     * Get the path and the context before the core, like Solarium.
+     *
+     * @see \Solarium\Core\Client\Endpoint::getCoreBaseUri()
+     */
+    protected function clientUrlPath(): string
+    {
+        $settings = $this->clientSettings();
+        $path = rtrim((string) ($settings['path'] ?? '/'), '/');
+        $context = trim((string) ($settings['context'] ?? 'solr'), '/');
+        return $path . '/' . ($context === '' ? '' : $context . '/');
     }
 
     /**
