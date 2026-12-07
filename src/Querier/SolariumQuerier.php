@@ -1281,8 +1281,10 @@ class SolariumQuerier extends AbstractQuerier
 
             // Handle range facets.
             if (in_array($data['type'] ?? '', ['Range', 'RangeDouble', 'SelectRange'])) {
-                $min = $data['min'] ?? ($fieldRanges[$name]['min'] ?? 0);
-                $max = $data['max'] ?? ($fieldRanges[$name]['max'] ?? 0);
+                // An empty bound, as saved by the config form, is the bound of
+                // the values, else Solr cannot parse it.
+                $min = ($data['min'] ?? '') !== '' ? $data['min'] : ($fieldRanges[$name]['min'] ?? 0);
+                $max = ($data['max'] ?? '') !== '' ? $data['max'] : ($fieldRanges[$name]['max'] ?? 0);
                 $step = (int) ($data['step'] ?? 1);
 
                 // Without a step, the default one is 1, so a field with a wide
@@ -1458,7 +1460,7 @@ class SolariumQuerier extends AbstractQuerier
 
         foreach ($facets as $name => $data) {
             if (in_array($data['type'] ?? '', ['Range', 'RangeDouble', 'SelectRange'])) {
-                if (!isset($data['min']) || !isset($data['max'])) {
+                if (($data['min'] ?? '') === '' || ($data['max'] ?? '') === '') {
                     $field = !empty($data['field'])
                         ? $this->resolveFieldOrNull($data['field'])
                         : null;
