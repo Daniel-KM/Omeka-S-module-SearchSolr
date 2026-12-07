@@ -237,6 +237,25 @@ then prefers `*_fold_s` for the sorts and the alphabetical comparisons
 (lt/lte/gte/gt) when the map exists, and folds the query bounds the same way.
 Without folded maps, the plain string fields keep working, in byte order.
 
+### Exact filters and the database collation
+
+The filter "is exactly" ("eq") compares the value with a string field ("_ss")
+character by character, so it is case sensitive and it does not merge the
+equivalent characters. The database collation (`utf8mb4_unicode_ci`) is case
+insensitive and merges some characters, for example the ellipsis "…" and three
+dots "...". So the modules that group the values in the database, like the lists
+and the counts of the module [Reference] or the facets of the internal engine of
+the module [Advanced Search], may count together some values that Solr
+distinguishes, and a link "is exactly" from such a list finds only the resources
+with the same exact form.
+
+For example, "Afanasyev, Alexander (19..-.…)" and
+"Afanasyev, Alexander (19..-....)" are one reference with a count of 2 in a list
+of references, but the link finds one resource only. The same issue occurs with
+"agriculture" and "Agriculture". To avoid it, unify the variants of the values,
+for example with the module [Bulk Edit]. The folded fields ("_fold_s") would fix
+it, but they are not used for this filter currently.
+
 ### Has media and digital objects
 
 The source "Item: Has media" indexes a boolean ("has_media_b") that is true when
@@ -1245,6 +1264,7 @@ Many UX and performance improvements were done for the digital library [Musee de
 [Solr]: https://gitlab.com/Daniel-KM/Omeka-S-module-Solr
 [Solr by BibLibre]: https://github.com/biblibre/omeka-s-module-Solr
 [Advanced Search]: https://gitlab.com/Daniel-KM/Omeka-S-module-AdvancedSearch
+[Bulk Edit]: https://gitlab.com/Daniel-KM/Omeka-S-module-BulkEdit
 [Access]: https://gitlab.com/Daniel-KM/Omeka-S-module-Access
 [Apache Solr]: https://solr.apache.org/
 [Solarium]: https://www.solarium-project.org/
@@ -1264,6 +1284,7 @@ Many UX and performance improvements were done for the digital library [Musee de
 [Value Suggest]: https://github.com/Omeka-S-modules/ValueSuggest
 [Advanced Resource Template]: https://gitlab.com/Daniel-KM/Omeka-S-module-AdvancedResourceTemplate
 [Digital Object]: https://gitlab.com/Daniel-KM/Omeka-S-module-DigitalObject
+[Reference]: https://gitlab.com/Daniel-KM/Omeka-S-module-Reference
 [Solr system requirements]: https://solr.apache.org/guide/solr/latest/deployment-guide/system-requirements.html
 [official guide for production]: https://solr.apache.org/guide/solr/latest/deployment-guide/taking-solr-to-production.html
 [http://localhost:8983]: http://localhost:8983
